@@ -1,0 +1,35 @@
+{
+  "sourceSize": [
+    3840,
+    2160
+  ],
+  "viewportCrop": {
+    "left": 300,
+    "top": 200,
+    "width": 2700,
+    "height": 1700
+  },
+  "threshold": "green > 220 and green - blue > 30",
+  "sourceLeftEdges": [
+    598,
+    619,
+    594
+  ],
+  "lineShiftsPx": [
+    -55,
+    -21,
+    4
+  ],
+  "alignmentMode": "Optical: capital T and lowercase t vertical stems share source x=642. The T crossbar hangs left.",
+  "verticalStemLeftEdges": [
+    697,
+    620,
+    638
+  ],
+  "renderedTubeLeftEdges": [
+    543,
+    598,
+    598
+  ],
+  "capitalAndLowercaseTStem": 642
+}
