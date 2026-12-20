@@ -291,8 +291,16 @@ const span=animationSpan(),trigger=innerWidth<=700?.70:.64;
 const threshold=trigger/.72*.62,anchor=innerWidth<=700?pageScrollY()+mobileStage.getBoundingClientRect().top:pageScrollY()+track.getBoundingClientRect().top+span*threshold;
 if(connectionFinished){if(pageScrollY()<anchor-2){restoreConnectionTail();connectionFinished=false;snapStart=null;}return;}
 if(connectionLock===null&&pageScrollY()>=anchor){
-connectionLock=anchor;snapStart=performance.now();document.documentElement.classList.add('connecting-logo');
-if(innerWidth<=700)freezeMobilePage(anchor);
+snapStart=performance.now();
+if(innerWidth<=700){
+const currentY=pageScrollY(),overshoot=currentY-anchor;
+// Safari can deliver a fling's scroll event after the section has passed.
+// Never rewind it, or stop the visitor on a mostly off-screen logo.
+if(overshoot>Math.max(24,mobileStage.clientHeight*.1)){connectionFinished=true;return;}
+connectionLock=currentY;
+}else connectionLock=anchor;
+document.documentElement.classList.add('connecting-logo');
+if(innerWidth<=700)freezeMobilePage(connectionLock);
 }
 // A fixed mobile page cancels native momentum instead of fighting it with scrollTo.
 if(connectionLock!==null&&fixedBodyLock===null&&Math.abs(pageScrollY()-connectionLock)>.5)scrollTo({top:connectionLock,behavior:'instant'});
