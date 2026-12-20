@@ -16,14 +16,36 @@
       root.classList.add('page-arriving');
     }
   } catch { /* Navigation still works when storage is unavailable. */ }
-  document.addEventListener('DOMContentLoaded', () => {
+  function afterWipe(name, fallback, done) {
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      root.removeEventListener('animationend', onEnd);
+      clearTimeout(timer);
+      done();
+    };
+    const onEnd = event => {
+      if (event.target === root && event.pseudoElement === '::after' && event.animationName === name) finish();
+    };
+    root.addEventListener('animationend', onEnd);
+    timer = setTimeout(finish, fallback);
+  }
+  function reveal() {
     if (!root.classList.contains('page-arriving')) return;
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      root.classList.add('page-revealing');
-      timer = setTimeout(clear, 480);
+      setTimeout(() => {
+        afterWipe('page-wipe-reveal', 1000, clear);
+        root.classList.add('page-revealing');
+      }, 100);
     }));
-  }, { once: true });
-  addEventListener('pageshow', event => { if (event.persisted) clear(); });
+  }
+  document.addEventListener('DOMContentLoaded', reveal, { once: true });
+  addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    clear();
+    if (!motion.matches) { root.classList.add('page-arriving'); reveal(); }
+  });
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || motion.matches) return;
     const link = event.target.closest('a[href]');
@@ -40,11 +62,11 @@
     clearTimeout(timer);
     root.classList.remove('page-arriving', 'page-revealing');
     root.classList.add('page-leaving');
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('page-covered')));
-    setTimeout(() => {
+    afterWipe('page-wipe-cover', 850, () => {
       try { sessionStorage.setItem(key, JSON.stringify({ url: url.href, time: Date.now() })); } catch {}
       location.assign(url.href);
       timer = setTimeout(clear, 3000);
-    }, 370);
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('page-covered')));
   });
 })();
