@@ -146,8 +146,23 @@ export async function build({ config, posts = [], jobs = [], outDir, packageDir,
       const pageUrl = c.origin + publicJobsPath + '/' + (page === 1 ? '' : `page/${page}/`);
       const cards = active.slice((page-1)*pageSize, page*pageSize).map(j => {
         const job = j.content;
-        const metadata = [job.location,job.employmentType.replaceAll('_',' ').toLowerCase(),job.sector,job.salaryText].filter(Boolean).join(' / ');
-        return `<article data-industry="${escape(job.sector || '')}"><h2><a href="${escape(publicJobsPath+'/'+job.slug+'/')}">${escape(job.title)}</a></h2>${job.summary ? `<p>${escape(job.summary)}</p>` : ''}${metadata ? `<p>${escape(metadata)}</p>` : ''}</article>`;
+        const icons = {
+          location: '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+          salary: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9h.01M18 15h.01"/>',
+          employment: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a24 24 0 0 0 18 0M12 11v3"/>',
+          arrangement: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM9 21v-8h6v8"/>',
+          schedule: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+        };
+        const salary = job.salaryText || (job.salaryMin == null ? '' : `${job.currency} ${job.salaryMin}?${job.salaryMax} per ${job.salaryPeriod.toLowerCase()}`);
+        const details = [
+          ['location', 'Location', job.location],
+          ['salary', 'Pay', salary],
+          ['employment', 'Employment type', job.employmentType.replaceAll('_',' ').toLowerCase()],
+          ['arrangement', 'Work arrangement', job.arrangement],
+          ['schedule', 'Schedule', job.schedule]
+        ].filter(([, , value]) => value);
+        const metadata = details.map(([icon,label,value]) => `<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icons[icon]}</svg><span><span class="sr-only">${escape(label)}: </span>${escape(value)}</span></li>`).join('');
+        return `<article class="vacancy-card" data-industry="${escape(job.sector || '')}"><a class="vacancy-card-link" href="${escape(publicJobsPath+'/'+job.slug+'/')}">${job.sector ? `<p class="vacancy-industry">${escape(job.sector)}</p>` : ''}<h2>${escape(job.title)}</h2>${metadata ? `<ul class="vacancy-meta">${metadata}</ul>` : ''}</a></article>`;
       }).join('') || '<p>No vacancies are currently open.</p>';
       const nav = Array.from({ length: pages }, (_, i) => `<a href="${escape(publicJobsPath + '/' + (i ? `page/${i+1}/` : ''))}">${i+1}</a>`).join(' ');
       const directory = page === 1 ? jobsDir : join(jobsDir, 'page', String(page)); await mkdir(directory, { recursive: true });
