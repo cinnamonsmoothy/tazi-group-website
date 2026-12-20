@@ -1,0 +1,50 @@
+name: SiteHoney Pages
+run-name: SiteHoney ${{ inputs.request_id || 'website update' }}
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: SiteHoney publication request
+        required: false
+        type: string
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: sitehoney-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci --prefix sitehoney
+      - id: check
+        if: github.event_name == 'schedule'
+        run: node sitehoney/build.mjs --check
+      # Framework sites must build their existing app here and use --site dist below.
+      - if: github.event_name != 'schedule' || steps.check.outputs.needed == 'true'
+        run: node sitehoney/build.mjs --site . --out _site
+        env:
+          SITEHONEY_REQUEST_ID: ${{ inputs.request_id }}
+      - if: github.event_name != 'schedule' || steps.check.outputs.needed == 'true'
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: _site
+      - if: github.event_name != 'schedule' || steps.check.outputs.needed == 'true'
+        run: node sitehoney/build.mjs --verify-output --out _site
+      - id: deployment
+        if: github.event_name != 'schedule' || steps.check.outputs.needed == 'true'
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

@@ -1,0 +1,17 @@
+{
+  "version": "2.1.0",
+  "files": {
+    "blog.mjs": "6c504d273315fa44eca8f3e8a1d2623429dd611eaf7a8e046190ebe696895e8e",
+    "build.mjs": "ef70ffce853f1bb2b7ab3d1418d0f41a1ea447e22712fa1346fa7f7f6a62ed56",
+    "package-lock.json": "48c4ebfc97f8bbddef8fa4827246c838357f943f954dd47429ae8517a0d4db6d",
+    "package.json": "15f37947b4d5dffd1f52b077913c9eb5cf4e41d6192c071a70b0430bec4da958",
+    "sitehoney-pages.yml": "9b24e808e6a38550ba14b6c84f49e8e7732ae841851bd9a273cde16c167d409f",
+    "sitehoney.json": "27e2e49b4ca138f01ee8335a16d177941fe7c56ff347deee77b337350a4cb35e",
+    "templates/article.html": "52a9fbd8587e9bd514cdf7be6f0111e462ea0a566849cce7983f1e0a8caa2d33",
+    "templates/blog.css": "3522993ff66446c8386d1d1252b2de3cef2f8e39c39d1b462a8d20060a59202c",
+    "templates/card.html": "67d6422388141f23016fa73eb37c8ea0ce2474972583660fa21ead36eb7115d1",
+    "templates/job.html": "953f91671200ce5fd55b8c4b6c76a308db5f01599e0d4ab95e2130af6f4894bb",
+    "templates/jobs.html": "73124277e24046524ca42053ca497cd0fb90644f991cdc4119fe94d927318233",
+    "templates/listing.html": "c2c98a1e562caca66625968453f6481c7e6f51abfaa5831b677c7af3da6033ad"
+  }
+}

@@ -1,0 +1,43 @@
+/* Vacancies share TAZI's typography, header and footer. */
+.vacancies-page header{background:#101210}
+.jobs-hero,.job-hero{background:#080a08;color:#fff;padding-top:clamp(150px,15vw,220px);padding-bottom:clamp(64px,7vw,110px)}
+.jobs-hero h1{font-size:clamp(58px,7.6vw,112px);line-height:.98;letter-spacing:-.065em;margin-bottom:32px}
+.jobs-hero>p{max-width:590px;font-size:19px;color:#c1c7bd;margin:0}
+.jobs-heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:40px}
+.jobs-heading h2{font-size:clamp(34px,4vw,58px)}
+.jobs-heading p{margin:0;max-width:260px}
+.vacancy-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.vacancy-list>article{background:#fff;border:1px solid #dce2d8;padding:32px;min-width:0;transition:border-color .2s}
+.vacancy-list>article:hover{border-color:#689c1e}
+.vacancy-list>article h2{font-size:clamp(25px,2.5vw,36px);line-height:1.12;letter-spacing:-.04em;margin-bottom:22px;overflow-wrap:anywhere}
+.vacancy-list>article h2 a{text-decoration:underline;text-decoration-color:#86c52a;text-underline-offset:6px;text-decoration-thickness:2px}
+.vacancy-list>article p{font-size:15px;margin:0 0 18px}
+.vacancy-list>article p:last-child{margin-bottom:0}
+.vacancy-list>p{grid-column:1/-1;font-size:20px;padding:32px;background:#fff;border:1px solid #dce2d8;margin:0}
+.vacancy-list>nav{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.vacancy-list>nav a{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;border:1px solid #b9c3b2}
+.vacancy-list>nav a:only-child{display:none}
+.jobs-register{background:var(--green);padding:36px 40px;margin-top:48px}
+.jobs-register h3{font-size:30px;margin-bottom:12px}
+.jobs-register p{color:#263819}
+.jobs-register .cta{background:#101210;color:white;border-color:#101210}
+.jobs-register .cta::before{background:#344a20}
+.job-hero h1{max-width:1100px;font-size:clamp(40px,5.8vw,82px);line-height:1.03;overflow-wrap:anywhere;margin:28px 0}
+.jobs-back{display:inline-block;text-decoration:underline;text-underline-offset:5px;font-size:14px;font-weight:500}
+.job-summary{max-width:780px}
+.job-summary p{color:#c1c7bd;font-size:19px}
+.job-metadata{display:flex;flex-wrap:wrap;gap:10px;max-width:1000px}
+.job-metadata p{font-size:13px;padding:8px 12px;border:1px solid #ffffff30;color:#e0e6da;margin:0;overflow-wrap:anywhere}
+.article-body{max-width:850px;font-size:18px;line-height:1.7;overflow-wrap:anywhere}
+.article-body h2{font-size:34px;line-height:1.15;margin:40px 0 20px}
+.article-body h3,.article-body h4{font-size:26px;margin:32px 0 16px}
+.article-body ul,.article-body ol{padding-left:24px;margin-bottom:28px;color:#50594e}
+.article-body li{padding-left:5px;margin-block:8px}
+.article-body a,.job-contacts a{text-decoration:underline;text-underline-offset:4px}
+.article-body img{height:auto;max-width:100%;margin-block:28px}
+.article-body pre{white-space:pre-wrap}
+.job-contacts:not(:empty){max-width:850px;margin:40px 0;padding:28px;background:#eaf2df;border-left:4px solid var(--green);overflow-wrap:anywhere}
+.job-contacts p:last-child{margin-bottom:0}
+.job-content>.jobs-back{margin-top:28px}
+@media(max-width:700px){.jobs-hero,.job-hero{padding-top:124px;padding-bottom:58px}.jobs-hero h1{font-size:clamp(47px,12vw,76px);margin-bottom:24px}.jobs-hero>p,.job-summary p{font-size:16px}.jobs-heading{display:block}.jobs-heading p{margin-top:20px;max-width:none}.vacancy-list{grid-template-columns:1fr;gap:18px}.vacancy-list>article{padding:26px}.jobs-register{padding:28px 24px}.jobs-register h3{font-size:27px}.jobs-register .cta{width:100%;min-height:54px}.article-body{font-size:16px}.job-hero h1{font-size:clamp(36px,9vw,58px)}}
+@media(prefers-reduced-motion:reduce){.vacancy-list>article{transition:none}}

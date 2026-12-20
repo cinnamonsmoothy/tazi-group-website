@@ -1,0 +1,17 @@
+/* Shared photo treatment: 18% corner cuts with a visible 5px green accent.
+   Extend the SVG diagonals beyond the frame; the shared clip trims their ends. */
+.image-frame{
+  --image-corner:18%;
+  --image-accent:#86c52a;
+  --image-accent-width:10px;
+  position:relative;
+  background:transparent;
+  overflow:hidden;
+  clip-path:polygon(var(--image-corner) 0,100% 0,100% calc(100% - var(--image-corner)),calc(100% - var(--image-corner)) 100%,0 100%,0 var(--image-corner));
+}
+.image-frame>img{display:block;width:100%;height:100%;object-fit:cover;clip-path:none}
+.image-frame .image-frame-corners{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--image-accent);stroke-width:var(--image-accent-width);pointer-events:none;z-index:1}
+/* Half of the 10px stroke lies outside the clipped shape, leaving 5px visible. */
+.image-frame-corners path{vector-effect:non-scaling-stroke;stroke-width:var(--image-accent-width);stroke-linecap:butt;stroke-linejoin:miter}
+.explore-card .image-frame>img{transition:filter .3s}
+.explore-card:hover .image-frame>img{transform:none;filter:brightness(1.06)}
