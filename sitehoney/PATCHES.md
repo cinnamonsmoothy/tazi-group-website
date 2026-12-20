@@ -8,3 +8,5 @@ The upstream source is the kit linked from https://app.sitehoney.co.uk/docs/cont
 - templates/blog.css: imports the shared assets/vacancies.css using a relative path that works on both domain-root and GitHub project hosting. Blog publishing is disabled.
 
 The official publishing/check/output verification protocol remains in place. The generated marker is served at the website base path. **Portal-side confirmation is still required**: the public v2.1.0 documentation does not describe a basePath configuration. Its publishing service must use /tazi-group-website/sitehoney-status.json when verifying this project's deployment. The website code cannot change the external portal's marker URL calculation. A real publication/update/close/delete and scheduled-expiry check after deployment is mandatory before reporting live synchronization as verified.
+
+- Deployment dependency correction: pin htmlparser2 to the published 12.0.0 release; the upstream lockfile referenced an unavailable 12.1.0 tarball. Regenerated the lockfile and reran lifecycle/sanitization tests.

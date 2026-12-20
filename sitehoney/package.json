@@ -8,5 +8,8 @@
   },
   "dependencies": {
     "sanitize-html": "2.18.2"
+  },
+  "overrides": {
+    "htmlparser2": "12.0.0"
   }
 }
