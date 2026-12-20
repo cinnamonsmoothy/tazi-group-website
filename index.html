@@ -216,7 +216,12 @@ header .header-actions .phone-label{position:relative;display:block;padding-inli
 header .phone-label svg{position:absolute;left:-3px;top:50%;transform:translateY(-50%);width:13px;height:13px;fill:#101210;stroke:none}
 }
 @media(max-width:360px){header{gap:10px}header .header-actions .cta{padding-inline:13px}}
-</style><style>@media(max-width:700px){header.mobile-logo-header-hidden{opacity:0;visibility:hidden;pointer-events:none}}</style><style>
+</style><style>
+@media(max-width:700px){
+header{transform:translateY(0);visibility:visible;transition:background .35s,color .35s,opacity .24s ease,transform .24s ease,visibility 0s}
+header.mobile-logo-header-hidden{opacity:0;transform:translateY(-100%);visibility:hidden;pointer-events:none;transition:background .35s,color .35s,opacity .24s ease,transform .24s ease,visibility 0s .24s}
+}
+</style><style>
 .footer-contact{text-align:right;align-items:flex-end}
 .footer-bottom>a{margin-left:auto;text-align:right}
 @media(max-width:700px){.footer-main>div:nth-child(3){text-align:right}}
