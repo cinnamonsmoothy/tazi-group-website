@@ -17,3 +17,8 @@ header .sector-dropdown-links a{display:block;padding:14px 16px;font-size:14px;l
 
 header nav[aria-label="Main navigation"]{gap:28px}
 @media(max-width:1000px) and (min-width:701px){header nav[aria-label="Main navigation"]{gap:18px}}
+
+/* Give the dropdown label and direct navigation links the same line box. */
+header nav[aria-label="Main navigation"]{align-items:center}
+header nav[aria-label="Main navigation"]>a,
+header nav[aria-label="Main navigation"]>.sectors-dropdown>summary{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 0;font:500 14px/24px 'Space Grotesk','Trebuchet MS',sans-serif;letter-spacing:-.025em}

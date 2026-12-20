@@ -1,4 +1,17 @@
 (() => {
+  // Directory URLs stay clean on web servers; file browsing needs an explicit file.
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach(link => {
+      const target = new URL(link.getAttribute('href'), location.href);
+      if (target.protocol === 'file:' && target.pathname.endsWith('/')) {
+        target.pathname += 'index.html';
+        link.href = target.href;
+      }
+    });
+  } else if (/\/jobs\/index\.html$/.test(location.pathname)) {
+    history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
+  }
+
   const dropdowns = [...document.querySelectorAll('.sectors-dropdown')];
   document.addEventListener('click', event => {
     dropdowns.forEach(dropdown => {
