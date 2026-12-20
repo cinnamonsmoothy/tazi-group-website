@@ -162,7 +162,7 @@ export async function build({ config, posts = [], jobs = [], outDir, packageDir,
           ['schedule', 'Schedule', job.schedule]
         ].filter(([, , value]) => value);
         const metadata = details.map(([icon,label,value]) => `<li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icons[icon]}</svg><span><span class="sr-only">${escape(label)}: </span>${escape(value)}</span></li>`).join('');
-        return `<article class="vacancy-card" data-industry="${escape(job.sector || '')}"><a class="vacancy-card-link" href="${escape(publicJobsPath+'/'+job.slug+'/')}">${job.sector ? `<p class="vacancy-industry">${escape(job.sector)}</p>` : ''}<h2>${escape(job.title)}</h2>${metadata ? `<ul class="vacancy-meta">${metadata}</ul>` : ''}</a></article>`;
+        return `<article class="vacancy-card" data-industry="${escape(job.sector || '')}"><a class="vacancy-card-link" href="${escape(publicJobsPath+'/'+job.slug+'/')}">${job.sector ? `<p class="vacancy-industry">${escape(job.sector)}</p>` : ''}<h2>${escape(job.title)}</h2>${metadata ? `<ul class="vacancy-meta">${metadata}</ul>` : ''}${job.summary ? `<p class="vacancy-summary">${escape(job.summary)}</p>` : ''}<span class="vacancy-view">View vacancy</span></a></article>`;
       }).join('') || '<p>No vacancies are currently open.</p>';
       const nav = Array.from({ length: pages }, (_, i) => `<a href="${escape(publicJobsPath + '/' + (i ? `page/${i+1}/` : ''))}">${i+1}</a>`).join(' ');
       const directory = page === 1 ? jobsDir : join(jobsDir, 'page', String(page)); await mkdir(directory, { recursive: true });
