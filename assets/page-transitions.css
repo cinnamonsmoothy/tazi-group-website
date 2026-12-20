@@ -2,9 +2,9 @@
 html.page-arriving::before,html.page-leaving::before,html.page-arriving::after,html.page-leaving::after{content:'';position:fixed;inset:0;z-index:100000;pointer-events:all}
 html.page-arriving::before,html.page-leaving::before{background:#000}
 html.page-arriving::after,html.page-leaving::after{background:#86c52a;transform-origin:left}
-html.page-leaving::after{transform:scaleX(0);transition:transform .18s cubic-bezier(.76,0,.24,1)}
+html.page-leaving::after{transform:scaleX(0);transition:transform .32s cubic-bezier(.65,0,.35,1)}
 html.page-leaving.page-covered::after{transform:scaleX(1)}
-html.page-arriving::after{transform:translateX(0);transition:transform .26s cubic-bezier(.76,0,.24,1)}
+html.page-arriving::after{transform:translateX(0);transition:transform .42s cubic-bezier(.65,0,.35,1)}
 html.page-arriving.page-revealing::after{transform:translateX(100%)}
 html.page-arriving.page-revealing::before{opacity:0;pointer-events:none}
 html.page-arriving #charge-screen{display:none}

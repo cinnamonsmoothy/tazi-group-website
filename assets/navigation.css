@@ -22,3 +22,5 @@ header nav[aria-label="Main navigation"]{gap:28px}
 header nav[aria-label="Main navigation"]{align-items:center}
 header nav[aria-label="Main navigation"]>a,
 header nav[aria-label="Main navigation"]>.sectors-dropdown>summary{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 0;font:500 14px/24px 'Space Grotesk','Trebuchet MS',sans-serif;letter-spacing:-.025em}
+
+header nav[aria-label="Main navigation"] .nav-label{display:block;margin:0;padding:0;line-height:24px;transform:none}

@@ -20,7 +20,7 @@
     if (!root.classList.contains('page-arriving')) return;
     requestAnimationFrame(() => requestAnimationFrame(() => {
       root.classList.add('page-revealing');
-      timer = setTimeout(clear, 300);
+      timer = setTimeout(clear, 480);
     }));
   }, { once: true });
   addEventListener('pageshow', event => { if (event.persisted) clear(); });
@@ -45,6 +45,6 @@
       try { sessionStorage.setItem(key, JSON.stringify({ url: url.href, time: Date.now() })); } catch {}
       location.assign(url.href);
       timer = setTimeout(clear, 3000);
-    }, 210);
+    }, 370);
   });
 })();
