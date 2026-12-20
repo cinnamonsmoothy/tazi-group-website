@@ -1,12 +1,10 @@
 /* Full-screen green wipe, timed by animation completion in the shared script. */
-html.page-arriving::before,html.page-leaving::before,html.page-arriving::after,html.page-leaving::after{content:'';position:fixed;inset:0;z-index:100000;pointer-events:all}
-html.page-arriving::before,html.page-leaving::before{background:#000}
+html.page-arriving::after,html.page-leaving::after{content:'';position:fixed;inset:0;z-index:100000;pointer-events:all}
 html.page-arriving::after,html.page-leaving::after{background:#86c52a;transform-origin:left;will-change:transform}
 html.page-leaving::after{transform:scaleX(0)}
 html.page-leaving.page-covered::after{animation:page-wipe-cover .55s cubic-bezier(.65,0,.35,1) both}
 html.page-arriving::after{transform:translateX(0)}
 html.page-arriving.page-revealing::after{animation:page-wipe-reveal .7s cubic-bezier(.65,0,.35,1) both}
-html.page-arriving.page-revealing::before{opacity:0;pointer-events:none}
 html.page-arriving #charge-screen{display:none}
 @keyframes page-wipe-cover{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes page-wipe-reveal{from{transform:translateX(0)}to{transform:translateX(100%)}}
