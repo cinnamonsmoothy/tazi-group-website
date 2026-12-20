@@ -295,7 +295,9 @@ function guardConnection(){
 if(reduced.matches){document.documentElement.classList.remove('connection-armed');restoreConnectionTail();releaseConnection();discardWheelMomentum=discardTouchGesture=false;heldScrollKeys.clear();connectionFinished=false;snapStart=null;return;}
 const span=animationSpan(),trigger=innerWidth<=700?.70:.64;
 const threshold=trigger/.72*.62,anchor=innerWidth<=700?pageScrollY()+mobileStage.getBoundingClientRect().top:pageScrollY()+track.getBoundingClientRect().top+span*threshold;
-if(connectionFinished){if(pageScrollY()<anchor-2){restoreConnectionTail();connectionFinished=false;snapStart=null;document.documentElement.classList.toggle('connection-armed',innerWidth<=700&&!reduced.matches);}return;}
+const closeToLogo=innerWidth<=700&&pageScrollY()>=anchor-100;
+document.documentElement.classList.toggle('connection-armed',closeToLogo&&!connectionFinished);
+if(connectionFinished){if(pageScrollY()<anchor-2){restoreConnectionTail();connectionFinished=false;snapStart=null;document.documentElement.classList.toggle('connection-armed',closeToLogo&&!reduced.matches);}return;}
 if(connectionLock===null&&pageScrollY()>=anchor){
 snapStart=performance.now();
 if(innerWidth<=700){
@@ -340,7 +342,7 @@ const mobileLayout=matchMedia('(max-width:700px)');
 function syncLogoLayout(){
 header.classList.remove('mobile-logo-header-hidden');
 releaseConnection();restoreConnectionTail();connectionFinished=false;snapStart=null;
-document.documentElement.classList.toggle('connection-armed',mobileLayout.matches&&!reduced.matches);
+document.documentElement.classList.remove('connection-armed');
 if(mobileLayout.matches){track.append(mobileStage);mobileStage.append(svg,aboutPanel);}
 else{hero.append(svg,aboutPanel);mobileStage.remove();}
 hero.querySelector('.copy').style.opacity='';hero.querySelector('.copy').style.pointerEvents='';
