@@ -281,13 +281,19 @@ track.style.setProperty('--connection-scroll-trim',connectionScrollTrim+'px');
 function restoreConnectionTail(){connectionScrollTrim=0;track.style.removeProperty('--connection-scroll-trim');}
 const connectionDuration=()=>innerWidth<=700?1.39:1.42;
 let lastWheelTime=-Infinity,discardWheelMomentum=false,touchActive=false,discardTouchGesture=false;
+let touchY=0,touchTime=0,touchVelocity=0,momentumApproachingLogo=false;
+function beginConnection(anchor){
+connectionLock=anchor;snapStart=performance.now();
+document.documentElement.classList.add('connecting-logo');
+if(innerWidth<=700)freezeMobilePage(anchor);
+}
 const scrollGesturePause=45;
 const scrollKeys=['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '];
 const heldScrollKeys=new Set();
 function releaseConnection(){
 if(connectionLock===null)return;
 discardWheelMomentum=performance.now()-lastWheelTime<scrollGesturePause;
-discardTouchGesture=touchActive;
+discardTouchGesture=touchActive;momentumApproachingLogo=false;
 const anchor=connectionLock;
 document.documentElement.classList.remove('connecting-logo');unfreezeMobilePage(anchor);connectionLock=null;
 }
@@ -295,7 +301,7 @@ function guardConnection(){
 if(reduced.matches){document.documentElement.classList.remove('connection-armed');restoreConnectionTail();releaseConnection();discardWheelMomentum=discardTouchGesture=false;heldScrollKeys.clear();connectionFinished=false;snapStart=null;return;}
 const span=animationSpan(),trigger=innerWidth<=700?.70:.64;
 const threshold=trigger/.72*.62,anchor=innerWidth<=700?pageScrollY()+mobileStage.getBoundingClientRect().top:pageScrollY()+track.getBoundingClientRect().top+span*threshold;
-const closeToLogo=innerWidth<=700&&pageScrollY()>=anchor-100;
+const closeToLogo=innerWidth<=700&&(pageScrollY()>=anchor-100||momentumApproachingLogo);
 document.documentElement.classList.toggle('connection-armed',closeToLogo&&!connectionFinished);
 if(connectionFinished){if(pageScrollY()<anchor-2){restoreConnectionTail();connectionFinished=false;snapStart=null;document.documentElement.classList.toggle('connection-armed',closeToLogo&&!reduced.matches);}return;}
 if(connectionLock===null&&pageScrollY()>=anchor){
@@ -319,10 +325,35 @@ lastWheelTime=now;
 if(connectionLock!==null){event.preventDefault();return;}
 if(discardWheelMomentum){if(freshGesture)discardWheelMomentum=false;else event.preventDefault();}
 },{passive:false});
-addEventListener('touchstart',()=>{touchActive=true;discardTouchGesture=false;},{passive:true});
-addEventListener('touchmove',event=>{if(connectionLock!==null||discardTouchGesture)event.preventDefault();},{passive:false});
-function endTouch(event){touchActive=event.touches.length>0;if(!touchActive)discardTouchGesture=false;}
-addEventListener('touchend',endTouch,{passive:true});addEventListener('touchcancel',endTouch,{passive:true});
+addEventListener('touchstart',event=>{
+touchActive=true;discardTouchGesture=false;momentumApproachingLogo=false;
+if(event.touches.length===1){touchY=event.touches[0].clientY;touchTime=performance.now();touchVelocity=0;}
+},{passive:true});
+addEventListener('touchmove',event=>{
+if(connectionLock!==null||discardTouchGesture){event.preventDefault();return;}
+if(innerWidth>700||reduced.matches||event.touches.length!==1)return;
+const now=performance.now(),nextY=event.touches[0].clientY,delta=touchY-nextY;
+touchVelocity=delta/Math.max(1,now-touchTime);touchY=nextY;touchTime=now;
+if(connectionFinished||delta<=0)return;
+const distance=mobileStage.getBoundingClientRect().top;
+// Cancel a crossing drag before Safari scrolls it, rather than correcting later.
+if(event.cancelable&&distance>=0&&delta>=distance){
+event.preventDefault();beginConnection(pageScrollY()+distance);schedule();
+}
+},{passive:false});
+function endTouch(event){
+touchActive=event.touches.length>0;
+if(!touchActive){
+discardTouchGesture=false;
+// Arm before touchend starts native momentum; don't wait for late scroll events.
+if(innerWidth<=700&&!reduced.matches&&!connectionFinished&&connectionLock===null){
+const distance=mobileStage.getBoundingClientRect().top;
+momentumApproachingLogo=distance>0&&performance.now()-touchTime<100&&touchVelocity>0&&touchVelocity*200>=distance;
+if(momentumApproachingLogo)document.documentElement.classList.add('connection-armed');
+}
+}
+}
+addEventListener('touchend',endTouch,{passive:true});addEventListener('touchcancel',event=>{touchVelocity=0;momentumApproachingLogo=false;endTouch(event);},{passive:true});
 addEventListener('keydown',event=>{
 if(!scrollKeys.includes(event.key))return;
 if(connectionLock!==null){heldScrollKeys.add(event.key);event.preventDefault();}
