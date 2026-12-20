@@ -73,7 +73,7 @@ header{padding-inline:var(--content-gutter)}
 .below{padding-inline:var(--content-gutter)}
 }
 </style><style>
-.logo-scroll{position:relative;height:210vh;background:#000}.logo-scroll .hero{position:sticky;top:0;height:100vh;height:100dvh;min-height:0;background:#000}.logo-scroll .panel{transition:none!important}.logo-reveal{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:hidden}.logo-reveal path:not(.current),.logo-reveal circle{fill:#86c52a}.logo-scroll .hero .left{clip-path:var(--logo-cut)!important}.logo-scroll .hero .right{inset:0!important;clip-path:none!important}.logo-scroll .hero .copy{transition:none!important}header.logo-transition{opacity:var(--header-alpha,1);pointer-events:none;transition:none;background:transparent;border:0} .below{background:#000}
+.logo-scroll{position:relative;height:calc(210vh - var(--connection-scroll-trim,0px));background:#000;overflow-anchor:none}.logo-scroll .hero{position:sticky;top:0;height:100vh;height:100dvh;min-height:0;background:#000}.logo-scroll .panel{transition:none!important}.logo-reveal{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:hidden}.logo-reveal path:not(.current),.logo-reveal circle{fill:#86c52a}.logo-scroll .hero .left{clip-path:var(--logo-cut)!important}.logo-scroll .hero .right{inset:0!important;clip-path:none!important}.logo-scroll .hero .copy{transition:none!important}header.logo-transition{opacity:var(--header-alpha,1);pointer-events:none;transition:none;background:transparent;border:0} .below{background:#000}
 @media(max-width:700px){.logo-scroll{height:190vh}.logo-scroll .hero .copy{width:47%;left:5%;top:50%;transform:translateY(-50%)!important}.logo-scroll .hero .copy h1{font-size:clamp(24px,6.3vw,44px);letter-spacing:-.06em}.logo-scroll .hero .eyebrow{font-size:9px}.logo-scroll .hero .description{font-size:12px}.logo-scroll .hero .actions{gap:7px}.logo-scroll .hero .actions .cta{font-size:11px;padding:8px 10px}.logo-scroll .hero .right{background-position:65% center}}
 @media(prefers-reduced-motion:reduce){.logo-scroll{height:auto}.logo-scroll .hero{position:relative}.logo-reveal{display:none}}
 .reveal-backing{position:absolute;inset:0;background:#86C52A;opacity:0;z-index:3;pointer-events:none}
@@ -100,7 +100,7 @@ header{height:68px;padding:0 6%;background:#000;border:0}header .brand{width:120
 }
 
 @media(max-width:700px) and (prefers-reduced-motion:no-preference){
-.logo-scroll{height:245svh!important}.logo-scroll .hero{position:sticky;top:0;height:100svh;min-height:0;padding-top:0}
+.logo-scroll{height:calc(245svh - var(--connection-scroll-trim,0px))!important}.logo-scroll .hero{position:sticky;top:0;height:100svh;min-height:0;padding-top:0}
 .logo-scroll .hero .panel{height:100%;opacity:var(--mobile-panel-alpha,1)!important}
 .logo-scroll .hero .copy{opacity:var(--mobile-copy-alpha,1)!important;top:clamp(78px,14svh,140px)}
 .logo-reveal{top:0;height:100%;opacity:var(--mobile-logo-alpha,0)!important}
@@ -133,8 +133,8 @@ header{height:68px;padding:0 6%;background:#000;border:0}header .brand{width:120
 @media(max-width:700px){.logo-scroll .hero .copy .description{width:100%;max-width:100%}.logo-scroll .hero .actions .cta{padding:14px 20px;font-size:14px;min-height:48px}}
 @media(prefers-reduced-motion:reduce){.about-reveal.energised h2,.about-reveal.energised p{animation:none}}
 /* Extend the pinned sequence without intercepting wheel or touch input. */
-@media(prefers-reduced-motion:no-preference){.logo-scroll{height:265vh}.logo-scroll{height:265svh}}
-@media(max-width:700px) and (prefers-reduced-motion:no-preference){.logo-scroll{height:300svh!important}}
+@media(prefers-reduced-motion:no-preference){.logo-scroll{height:calc(265vh - var(--connection-scroll-trim,0px))}.logo-scroll{height:calc(265svh - var(--connection-scroll-trim,0px))}}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){.logo-scroll{height:calc(300svh - var(--connection-scroll-trim,0px))!important}}
 </style><style>
 .logo-scroll .hero > .copy{z-index:6;color:white;pointer-events:auto;user-select:text;-webkit-user-select:text}.logo-scroll .hero > .copy *{user-select:text;-webkit-user-select:text}.logo-scroll .hero .panel{pointer-events:none!important}.logo-scroll .hero > .copy .description{color:#bfc5bb}.logo-scroll .hero > .copy .eyebrow{color:#86c52a}
 @media(max-width:700px){
@@ -194,27 +194,36 @@ const track=document.querySelector('.logo-scroll'), hero=track.querySelector('.h
 const clamp=x=>Math.max(0,Math.min(1,x)), ease=x=>{x=clamp(x);return x*x*(3-2*x)}, mix=(a,b,t)=>a+(b-a)*t;
 let pending=false,snapStart=null,connectionLock=null,connectionFinished=false;
 // Finish after the snap, connection glow, and heading ignition.
+let connectionScrollTrim=0;
+function animationSpan(){return Math.max(1,track.offsetHeight+connectionScrollTrim-hero.clientHeight);}
+function trimConnectionTail(){
+const trackTop=scrollY+track.getBoundingClientRect().top;
+connectionScrollTrim=Math.max(0,animationSpan()-(connectionLock-trackTop));
+track.style.setProperty('--connection-scroll-trim',connectionScrollTrim+'px');
+}
+function restoreConnectionTail(){connectionScrollTrim=0;track.style.removeProperty('--connection-scroll-trim');}
 const connectionDuration=()=>innerWidth<=700?1.39:1.42;
 let lastWheelTime=-Infinity,discardWheelMomentum=false,touchActive=false,discardTouchGesture=false;
+const scrollGesturePause=45;
 const scrollKeys=['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '];
 const heldScrollKeys=new Set();
 function releaseConnection(){
 if(connectionLock===null)return;
-discardWheelMomentum=performance.now()-lastWheelTime<180;
+discardWheelMomentum=performance.now()-lastWheelTime<scrollGesturePause;
 discardTouchGesture=touchActive;
 connectionLock=null;document.documentElement.classList.remove('connecting-logo');
 }
 function guardConnection(){
-if(reduced.matches){releaseConnection();discardWheelMomentum=discardTouchGesture=false;heldScrollKeys.clear();connectionFinished=false;snapStart=null;return;}
-const span=Math.max(1,track.offsetHeight-hero.clientHeight),trigger=innerWidth<=700?.70:.64;
+if(reduced.matches){restoreConnectionTail();releaseConnection();discardWheelMomentum=discardTouchGesture=false;heldScrollKeys.clear();connectionFinished=false;snapStart=null;return;}
+const span=animationSpan(),trigger=innerWidth<=700?.70:.64;
 const threshold=trigger/.72*.62,anchor=scrollY+track.getBoundingClientRect().top+span*threshold;
-if(connectionFinished){if(scrollY<anchor-2){connectionFinished=false;snapStart=null;}return;}
+if(connectionFinished){if(scrollY<anchor-2){restoreConnectionTail();connectionFinished=false;snapStart=null;}return;}
 if(connectionLock===null&&scrollY>=anchor){connectionLock=anchor;snapStart=performance.now();document.documentElement.classList.add('connecting-logo');}
 if(connectionLock!==null&&Math.abs(scrollY-connectionLock)>.5)scrollTo({top:connectionLock,behavior:'instant'});
 }
 // Wheel momentum belongs to the previous gesture until its events go quiet.
 addEventListener('wheel',event=>{
-const now=performance.now(),freshGesture=now-lastWheelTime>=180;
+const now=performance.now(),freshGesture=now-lastWheelTime>=scrollGesturePause;
 lastWheelTime=now;
 if(connectionLock!==null){event.preventDefault();return;}
 if(discardWheelMomentum){if(freshGesture)discardWheelMomentum=false;else event.preventDefault();}
@@ -241,11 +250,11 @@ about.style.transformOrigin='0 0';about.style.setProperty('transform',`translate
 function energise(about,connected,armed){about.classList.toggle("armed",armed&&!connected);about.classList.toggle("energised",connected);}
 function fitHeadings(){hero.querySelector(".hero-last").textContent=innerWidth<=700?"power.":"the power.";document.querySelectorAll('.fit-line').forEach(el=>{el.style.fontSize='';if(innerWidth>700)return;const available=el.parentElement.clientWidth;el.style.fontSize='100px';const width=el.offsetWidth;if(width>0){const fitted=100*available/width*.995;el.style.fontSize=fitted+'px';}});}fitHeadings();document.fonts.ready.then(()=>{fitHeadings();schedule()});addEventListener('resize',fitHeadings);
 function draw(now=performance.now()){pending=false;guardConnection();
-if(connectionLock!==null&&snapStart!==null&&(now-snapStart)/1000>=connectionDuration()){connectionFinished=true;releaseConnection();}const w=hero.clientWidth,h=hero.clientHeight;if(!w||!h)return;if(w<=700){const copy=hero.querySelector('.copy');const seam=Math.max(copy.offsetTop+copy.offsetHeight+8, h*.42);hero.style.setProperty('--seam-y',`${seam}px`);}const rawProgress=clamp(-track.getBoundingClientRect().top/Math.max(1,track.offsetHeight-h));const p=reduced.matches?0:(rawProgress<.62?rawProgress/.62*.72:.72+(rawProgress-.62)/.38*.28);if(w<=700&&reduced.matches){svg.setAttribute('viewBox','0 0 140 150');svg.style.opacity=1;left.style.display=right.style.display='none';const unified=svg.querySelector('#reveal-unified');unified.style.display='';unified.setAttribute('transform','translate(15 15)');heads.forEach(c=>c.setAttribute('transform','translate(15 15)'));current.style.opacity=0;panels.forEach(el=>el.style.opacity=1);hero.querySelector('.copy').style.opacity=1;const about=hero.querySelector('.about-reveal');about.setAttribute('aria-hidden','false');about.style.clipPath='none';about.style.setProperty('transform','none','important');about.style.opacity=1;about.style.pointerEvents='auto';header.classList.remove('logo-transition');cards.forEach(el=>el.classList.add('powered'));snapStart=null;return;}
+if(connectionLock!==null&&snapStart!==null&&(now-snapStart)/1000>=connectionDuration()){connectionFinished=true;trimConnectionTail();releaseConnection();}const w=hero.clientWidth,h=hero.clientHeight;if(!w||!h)return;if(w<=700){const copy=hero.querySelector('.copy');const seam=Math.max(copy.offsetTop+copy.offsetHeight+8, h*.42);hero.style.setProperty('--seam-y',`${seam}px`);}const rawProgress=clamp(-track.getBoundingClientRect().top/animationSpan());const p=reduced.matches?0:(rawProgress<.62?rawProgress/.62*.72:.72+(rawProgress-.62)/.38*.28);if(w<=700&&reduced.matches){svg.setAttribute('viewBox','0 0 140 150');svg.style.opacity=1;left.style.display=right.style.display='none';const unified=svg.querySelector('#reveal-unified');unified.style.display='';unified.setAttribute('transform','translate(15 15)');heads.forEach(c=>c.setAttribute('transform','translate(15 15)'));current.style.opacity=0;panels.forEach(el=>el.style.opacity=1);hero.querySelector('.copy').style.opacity=1;const about=hero.querySelector('.about-reveal');about.setAttribute('aria-hidden','false');about.style.clipPath='none';about.style.setProperty('transform','none','important');about.style.opacity=1;about.style.pointerEvents='auto';header.classList.remove('logo-transition');cards.forEach(el=>el.classList.add('powered'));snapStart=null;return;}
 if(w<=700&&!reduced.matches){
 svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
 // Fill green, fade in the stationary enlarged seam, then zoom the logo out.
-const fade=ease(p/.15), seamAlpha=ease((p-.18)/.12), zoom=ease((p-.38)/.29);
+const fade=ease(p/.15), seamAlpha=ease((p-.10)/.08), zoom=ease((p-.38)/.29);
 const aboutLayout=hero.querySelector('.about-reveal'),textHeight=aboutLayout.offsetHeight,contentGap=Math.max(34,Math.min(44,h*.05));
 const initial=h/65,final=Math.min(w*.43/104,h*.18/110,Math.max(60,h-textHeight-contentGap-64)/110),ox0=w/2-50*initial,oy0=h/2-73.5*initial;
 const groupTop=(h-(110*final+contentGap+textHeight))/2,finalOY=groupTop-2*final;
