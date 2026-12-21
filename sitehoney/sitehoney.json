@@ -3,11 +3,11 @@
   "projectId": "sitehoney-portal-7111019",
   "apiKey": "AIzaSyDpX7TiUScUax5KTfvehyoibCGdBCZ9Nb4",
   "siteId": "site-ece6c804-e83f-43cf-83c1-f11bff162a42",
-  "origin": "https://cinnamonsmoothy.github.io",
+  "origin": "https://tazigroup.co.uk",
   "siteName": "Tazi Group",
   "blogPath": "",
   "jobsPath": "/jobs",
   "integrationVersion": "2.1.0",
   "defaultBranch": "main",
-  "basePath": "/tazi-group-website"
+  "basePath": ""
 }
