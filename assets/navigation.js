@@ -8,8 +8,8 @@
         link.href = target.href;
       }
     });
-  } else if (/\/jobs\/index\.html$/.test(location.pathname)) {
-    history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
+  } else if (/\/index\.html$/.test(location.pathname)) {
+    history.replaceState(history.state, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
   }
 
   const dropdowns = [...document.querySelectorAll('.sectors-dropdown')];

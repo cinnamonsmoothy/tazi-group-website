@@ -1,4 +1,7 @@
 (() => {
+  if (['http:', 'https:'].includes(location.protocol) && /\/index\.html$/.test(location.pathname)) {
+    history.replaceState(history.state, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
+  }
   const root = document.documentElement;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const channel = 'tazi-navigation';
