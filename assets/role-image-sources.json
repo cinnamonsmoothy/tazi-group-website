@@ -11,16 +11,16 @@
   {
     "sector": "energy",
     "role": "Solar PV Installers",
-    "file": "role-energy-solar-pv-installers.jpg",
-    "alt": "Technician installing a solar panel",
-    "photo": 34006733,
-    "gloveReview": "All visible hands gloved"
+    "file": "role-energy-solar-pv-client.jpg",
+    "alt": "Solar PV installer fitting rooftop panels while wearing a hard hat and safety harness",
+    "gloveReview": "Client-selected photo used as supplied",
+    "source": "Client-supplied image"
   },
   {
     "sector": "energy",
     "role": "Commissioning Engineers",
-    "file": "role-electrical-gloves.jpg",
-    "alt": "Engineer wearing protective gloves while testing electrical control equipment",
+    "file": "role-energy-commissioning-gloves.jpg",
+    "alt": "Commissioning engineer wearing protective gloves while checking an industrial control station",
     "source": "Built-in imagegen",
     "promptSet": "role-image-prompts.json",
     "gloveReview": "All visible hands gloved"
@@ -79,8 +79,8 @@
   {
     "sector": "energy",
     "role": "Field Service Engineers",
-    "file": "role-electrical-gloves.jpg",
-    "alt": "Field service engineer wearing protective gloves while inspecting electrical equipment",
+    "file": "role-energy-field-service-gloves.jpg",
+    "alt": "Field service engineer wearing protective gloves while inspecting an outdoor solar inverter",
     "source": "Built-in imagegen",
     "promptSet": "role-image-prompts.json",
     "gloveReview": "All visible hands gloved"
@@ -106,8 +106,8 @@
   {
     "sector": "infrastructure",
     "role": "Site Engineers",
-    "file": "role-site-planning-gloves.jpg",
-    "alt": "Site professionals wearing protective gloves, hard hats and safety glasses while reviewing plans",
+    "file": "role-infrastructure-site-engineer-gloves.jpg",
+    "alt": "Site engineer wearing protective gloves while using a surveying total station",
     "source": "Built-in imagegen",
     "promptSet": "role-image-prompts.json",
     "gloveReview": "All visible hands gloved"
@@ -124,8 +124,8 @@
   {
     "sector": "infrastructure",
     "role": "Construction Managers",
-    "file": "role-site-planning-gloves.jpg",
-    "alt": "Site professionals wearing protective gloves, hard hats and safety glasses while reviewing plans",
+    "file": "role-infrastructure-construction-manager-gloves.jpg",
+    "alt": "Construction manager wearing protective gloves while inspecting a building site",
     "source": "Built-in imagegen",
     "promptSet": "role-image-prompts.json",
     "gloveReview": "All visible hands gloved"
@@ -133,8 +133,8 @@
   {
     "sector": "infrastructure",
     "role": "Site Managers",
-    "file": "role-site-planning-gloves.jpg",
-    "alt": "Site professionals wearing protective gloves, hard hats and safety glasses while reviewing plans",
+    "file": "role-utilities-site-supervisor-gloves.jpg",
+    "alt": "Site manager wearing protective gloves and holding a radio and site plan",
     "source": "Built-in imagegen",
     "promptSet": "role-image-prompts.json",
     "gloveReview": "All visible hands gloved"
@@ -142,8 +142,8 @@
   {
     "sector": "infrastructure",
     "role": "Quantity Surveyors",
-    "file": "role-site-planning-gloves.jpg",
-    "alt": "Site professionals wearing protective gloves, hard hats and safety glasses while reviewing plans",
+    "file": "role-energy-commercial-manager-gloves.jpg",
+    "alt": "Quantity surveyor wearing protective gloves while reviewing site documents",
     "source": "Built-in imagegen",
     "promptSet": "role-image-prompts.json",
     "gloveReview": "All visible hands gloved"
