@@ -88,8 +88,8 @@
   {
     "sector": "energy",
     "role": "Commercial Manager",
-    "file": "role-site-planning-gloves.jpg",
-    "alt": "Site professionals wearing protective gloves, hard hats and safety glasses while reviewing plans",
+    "file": "role-energy-commercial-manager-gloves.jpg",
+    "alt": "Commercial manager wearing protective gloves while reviewing documents outside a site office",
     "source": "Built-in imagegen",
     "promptSet": "role-image-prompts.json",
     "gloveReview": "All visible hands gloved"
@@ -97,8 +97,8 @@
   {
     "sector": "energy",
     "role": "Engineering Managers",
-    "file": "role-site-planning-gloves.jpg",
-    "alt": "Site professionals wearing protective gloves, hard hats and safety glasses while reviewing plans",
+    "file": "role-energy-engineering-managers-gloves.jpg",
+    "alt": "Engineering manager and apprentice wearing protective gloves beside industrial equipment",
     "source": "Built-in imagegen",
     "promptSet": "role-image-prompts.json",
     "gloveReview": "All visible hands gloved"
@@ -193,8 +193,8 @@
   {
     "sector": "utilities",
     "role": "Cable Joiners",
-    "file": "role-electrical-gloves.jpg",
-    "alt": "Electrical technician wearing protective gloves at a distribution cabinet",
+    "file": "role-utilities-cable-joiners-gloves.jpg",
+    "alt": "Cable joiner wearing protective gloves while working on an isolated underground cable",
     "source": "Built-in imagegen",
     "promptSet": "role-image-prompts.json",
     "gloveReview": "All visible hands gloved"
@@ -202,10 +202,11 @@
   {
     "sector": "utilities",
     "role": "Overhead Lines People",
-    "file": "role-utilities-overhead-linespeople.jpg",
-    "alt": "Overhead utility lines and a distribution pole",
-    "photo": 20458134,
-    "gloveReview": "Equipment photograph; no people"
+    "file": "role-utilities-overhead-lines-worker-gloves.jpg",
+    "alt": "Overhead lines worker wearing protective gloves in a raised insulated access platform",
+    "gloveReview": "All visible hands gloved",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json"
   },
   {
     "sector": "utilities",
@@ -235,8 +236,8 @@
   {
     "sector": "utilities",
     "role": "Site Supervisors",
-    "file": "role-site-planning-gloves.jpg",
-    "alt": "Site professionals wearing protective gloves, hard hats and safety glasses while reviewing plans",
+    "file": "role-utilities-site-supervisor-gloves.jpg",
+    "alt": "Site supervisor wearing protective gloves and holding a radio and site plan",
     "source": "Built-in imagegen",
     "promptSet": "role-image-prompts.json",
     "gloveReview": "All visible hands gloved"
