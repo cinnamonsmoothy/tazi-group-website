@@ -1,4 +1,15 @@
 (() => {
+  // Normalize even links supplied by an older cached page, including new-tab navigation.
+  const pageUrl = new URL(document.baseURI);
+  if (['http:', 'https:'].includes(pageUrl.protocol)) {
+    document.querySelectorAll('a[href]').forEach(link => {
+      const target = new URL(link.getAttribute('href'), pageUrl);
+      if (target.origin === pageUrl.origin && /\/index\.html$/.test(target.pathname)) {
+        target.pathname = target.pathname.replace(/index\.html$/, '');
+        link.href = target.href;
+      }
+    });
+  }
   // Directory URLs stay clean on web servers; file browsing needs an explicit file.
   if (location.protocol === 'file:') {
     document.querySelectorAll('a[href]').forEach(link => {

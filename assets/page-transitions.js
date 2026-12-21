@@ -1,4 +1,8 @@
 (() => {
+  const cleanUrl = url => {
+    if (['http:', 'https:'].includes(url.protocol)) url.pathname = url.pathname.replace(/\/index\.html$/, '/');
+    return url;
+  };
   if (['http:', 'https:'].includes(location.protocol) && /\/index\.html$/.test(location.pathname)) {
     history.replaceState(history.state, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
   }
@@ -6,7 +10,7 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const channel = 'tazi-navigation';
   const meta = document.querySelector('meta[name="tazi-document-url"]');
-  const documentUrl = new URL(meta?.content || location.href);
+  const documentUrl = cleanUrl(new URL(meta?.content || location.href));
   const embedded = self !== top && (meta || documentUrl.searchParams.has('tazi-page-preview'));
   documentUrl.searchParams.delete('tazi-page-preview');
   if (embedded) {
@@ -17,7 +21,7 @@
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target.closest('a[href]');
       if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
-      const target = new URL(link.href, documentUrl);
+      const target = cleanUrl(new URL(link.href, documentUrl));
       target.searchParams.delete('tazi-page-preview');
       const normal = path => path.replace(/index\.html$/, '');
       const refreshHome = link.classList.contains('brand') && !!link.closest('header');
@@ -68,7 +72,7 @@
   shellUrl.searchParams.delete('tazi-page');
   let currentUrl = shellUrl.href;
   const address = raw => {
-    if (!localFiles) return raw;
+    if (!localFiles) return cleanUrl(new URL(raw)).href;
     const result = new URL(shellUrl);
     if (raw !== shellUrl.href) {
       const target = new URL(raw);
@@ -109,7 +113,7 @@
       preview.searchParams.set('tazi-page-preview', '1');
       frame.src = preview.href;
     } else {
-      const response = await fetch(target.href, { credentials:'same-origin' });
+      const response = await fetch(target.href, { credentials:'same-origin', cache:'no-cache' });
       if (!response.ok) throw new Error(`Page request failed (${response.status})`);
       const parsed = new DOMParser().parseFromString(await response.text(), 'text/html');
       parsed.querySelector('base')?.remove();
@@ -138,7 +142,7 @@
   }
 
   async function navigate(rawUrl, options = {}) {
-    const target = new URL(rawUrl, currentUrl);
+    const target = cleanUrl(new URL(rawUrl, currentUrl));
     if (target.origin !== new URL(currentUrl).origin) return;
     if (target.protocol === 'file:' && target.pathname.endsWith('/')) target.pathname += 'index.html';
     if (navigating) { if (options.traversal) pendingTraversal = [target.href, options]; return; }
@@ -229,7 +233,7 @@
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a[href]');
     if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
-    const target = new URL(link.href, currentUrl);
+    const target = cleanUrl(new URL(link.href, currentUrl));
     if (!['http:','https:','file:'].includes(target.protocol) || target.origin !== new URL(currentUrl).origin || !/\/$|\.html?$/i.test(target.pathname)) return;
     const refreshHome = link.classList.contains('brand') && !!link.closest('header');
     const samePage = normal(target.pathname) === normal(new URL(currentUrl).pathname) && target.search === new URL(currentUrl).search;
