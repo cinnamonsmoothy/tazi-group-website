@@ -34,3 +34,6 @@ header nav[aria-label="Main navigation"] .nav-label{display:block;margin:0;paddi
   .site-footer .footer-bottom>span,.site-footer .footer-bottom>a{white-space:nowrap}
   .site-footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 }
+
+/* Keep the WhatsApp outline stroke visible beyond its SVG viewport. */
+.whatsapp-float svg{overflow:visible}
