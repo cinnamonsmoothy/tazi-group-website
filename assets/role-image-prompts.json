@@ -1,0 +1,21 @@
+{
+  "tool": "Built-in imagegen",
+  "assets": [
+    {
+      "file": "role-energy-ev-installers.jpg",
+      "prompt": "Photorealistic editorial photograph, landscape 3:2, for a UK energy recruitment website role card. A qualified EV charge-point installer fitting a modern wall-mounted electric vehicle charger in a clean commercial parking bay. Charger is isolated and not live, no vehicle being charged. Installer wears clearly visible protective work gloves on BOTH hands, safety glasses, high visibility vest, work trousers and safety boots. Hands anatomically natural, correct tools. Distinct composition focused on EV charging equipment, not a fuse board. Natural daylight, professional stock photography, realistic textures, no text, no logos, no watermark."
+    },
+    {
+      "file": "role-electrical-gloves.jpg",
+      "prompt": "Photorealistic editorial photograph, landscape 3:2, for a UK engineering recruitment website. Qualified electrical technician inspecting a de-energized industrial electrical cabinet, two clearly visible gloved hands holding an insulated testing instrument; electrical protective gloves correctly fitted, safety glasses and appropriate workwear. Isolated equipment, no exposed live work. Professional natural industrial lighting, tidy realistic installation, no branding, no text, no watermark, no other people."
+    },
+    {
+      "file": "role-site-planning-gloves.jpg",
+      "prompt": "Photorealistic editorial photograph, landscape 3:2, for a UK construction and energy recruitment website role card. Three engineering and construction project professionals reviewing large technical drawings on a waist-high site planning table at a tidy construction site. Each person wearing hard hat, high visibility vest, safety glasses and clearly visible protective work gloves on BOTH hands, every visible hand is gloved, no bare hands anywhere. Show team collaboration, blueprint and tablet. Natural overcast British daylight, realistic candid professional stock photography, no text, no logos, no watermark."
+    },
+    {
+      "file": "role-maintenance-gloves.jpg",
+      "prompt": "Photorealistic editorial photograph, landscape 3:2, for a UK engineering recruitment website role card. Maintenance engineer examining an isolated industrial mechanical pump and motor in a clean plant workshop using a handheld inspection instrument. Engineer wears protective work gloves on BOTH hands with all visible hands completely gloved, safety glasses, navy protective workwear. Equipment shut down for inspection, natural correct anatomy and tools. Crisp professional industrial stock photography, realistic textures, no text, no branding, no watermark."
+    }
+  ]
+}

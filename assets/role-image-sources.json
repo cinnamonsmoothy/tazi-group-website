@@ -2,316 +2,260 @@
   {
     "sector": "energy",
     "role": "Electrical Engineers",
-    "photo": 257736,
-    "file": "role-energy-electrical-engineers.jpg",
-    "alt": "Electrician working on a wired control panel"
-  },
-  {
-    "sector": "energy",
-    "role": "Mechanical Engineers",
-    "photo": 9242207,
-    "file": "role-energy-mechanical-engineers.jpg",
-    "alt": "Engineers operating industrial machinery"
-  },
-  {
-    "sector": "energy",
-    "role": "Renewable Energy Technicians",
-    "photo": 29206492,
-    "file": "role-energy-renewable-energy-technicians.jpg",
-    "alt": "Technician inspecting solar energy equipment"
-  },
-  {
-    "sector": "energy",
-    "role": "Wind Turbine Technicians",
-    "photo": 9800080,
-    "file": "role-energy-wind-turbine-technicians.jpg",
-    "alt": "Wind turbines at a renewable energy site"
+    "file": "role-electrical-gloves.jpg",
+    "alt": "Electrical engineer wearing protective gloves while inspecting an electrical cabinet",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
   },
   {
     "sector": "energy",
     "role": "Solar PV Installers",
-    "photo": 34006733,
     "file": "role-energy-solar-pv-installers.jpg",
-    "alt": "Technician installing a solar panel"
+    "alt": "Technician installing a solar panel",
+    "photo": 34006733,
+    "gloveReview": "All visible hands gloved"
   },
   {
     "sector": "energy",
     "role": "Commissioning Engineers",
-    "photo": 10871585,
-    "file": "role-energy-commissioning-engineers.jpg",
-    "alt": "Engineers checking electrical control equipment"
+    "file": "role-electrical-gloves.jpg",
+    "alt": "Engineer wearing protective gloves while testing electrical control equipment",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
   },
   {
     "sector": "energy",
-    "role": "Operations & Maintenance Technicians",
-    "photo": 34007236,
-    "file": "role-energy-operations-maintenance-technicians.jpg",
-    "alt": "Technician maintaining industrial machinery"
+    "role": "Operation & Maintenance Technicians",
+    "file": "role-maintenance-gloves.jpg",
+    "alt": "Maintenance engineer wearing protective gloves and safety glasses while inspecting a pump",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
   },
   {
     "sector": "energy",
     "role": "Project Managers",
-    "photo": 37198884,
-    "file": "role-energy-project-managers.jpg",
-    "alt": "Engineering team reviewing project plans"
+    "file": "role-site-planning-gloves.jpg",
+    "alt": "Site professionals wearing protective gloves, hard hats and safety glasses while reviewing plans",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
   },
   {
     "sector": "energy",
     "role": "Site Managers",
-    "photo": 8487338,
     "file": "role-energy-site-managers.jpg",
-    "alt": "Engineer reviewing plans on site"
+    "alt": "Engineer reviewing plans on site",
+    "photo": 8487338,
+    "gloveReview": "All visible hands gloved"
+  },
+  {
+    "sector": "energy",
+    "role": "EV Installers",
+    "file": "role-energy-ev-installers.jpg",
+    "alt": "EV charge-point installer wearing protective gloves and safety glasses",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
   },
   {
     "sector": "energy",
     "role": "Grid Connection Engineers",
-    "photo": 35327924,
-    "file": "role-energy-grid-connection-engineers.jpg",
-    "alt": "Utility workers maintaining overhead power lines"
+    "file": "role-utilities-network-engineers.jpg",
+    "alt": "Electrical distribution lines and transformers",
+    "photo": 28900569,
+    "gloveReview": "Equipment photograph; no people"
   },
   {
     "sector": "energy",
     "role": "Health & Safety Advisors",
-    "photo": 37198874,
-    "file": "role-energy-health-safety-advisors.jpg",
-    "alt": "Site team reviewing plans in protective equipment"
-  },
-  {
-    "sector": "energy",
-    "role": "Energy Analysts",
-    "photo": 7693693,
-    "file": "role-energy-energy-analysts.jpg",
-    "alt": "Laptop displaying charts for analysis"
+    "file": "role-infrastructure-health-safety-advisors.jpg",
+    "alt": "Construction professional wearing protective gloves and high visibility workwear",
+    "photo": 8486975,
+    "gloveReview": "All visible hands gloved"
   },
   {
     "sector": "energy",
     "role": "Field Service Engineers",
-    "photo": 40812880,
-    "file": "role-energy-field-service-engineers.jpg",
-    "alt": "Technician inspecting an electrical cabinet"
+    "file": "role-electrical-gloves.jpg",
+    "alt": "Field service engineer wearing protective gloves while inspecting electrical equipment",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
   },
   {
     "sector": "energy",
-    "role": "Commercial Managers",
-    "photo": 8069402,
-    "file": "role-energy-commercial-managers.jpg",
-    "alt": "Commercial team reviewing documents"
+    "role": "Commercial Manager",
+    "file": "role-site-planning-gloves.jpg",
+    "alt": "Site professionals wearing protective gloves, hard hats and safety glasses while reviewing plans",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
   },
   {
     "sector": "energy",
     "role": "Engineering Managers",
-    "photo": 6285133,
-    "file": "role-energy-engineering-managers.jpg",
-    "alt": "Engineers discussing technical blueprints"
-  },
-  {
-    "sector": "utilities",
-    "role": "Utilities Engineers",
-    "photo": 4440143,
-    "file": "role-utilities-utilities-engineers.jpg",
-    "alt": "Worker maintaining industrial pipework"
-  },
-  {
-    "sector": "utilities",
-    "role": "Electrical Design Engineers",
-    "photo": 34938452,
-    "file": "role-utilities-electrical-design-engineers.jpg",
-    "alt": "Technician assembling an electrical circuit board"
-  },
-  {
-    "sector": "utilities",
-    "role": "Network Engineers",
-    "photo": 28900569,
-    "file": "role-utilities-network-engineers.jpg",
-    "alt": "Electrical distribution lines and transformers"
-  },
-  {
-    "sector": "utilities",
-    "role": "Cable Jointers",
-    "photo": 27928760,
-    "file": "role-utilities-cable-jointers.jpg",
-    "alt": "Technician adjusting wiring in an electrical panel"
-  },
-  {
-    "sector": "utilities",
-    "role": "Overhead Linespeople",
-    "photo": 20458134,
-    "file": "role-utilities-overhead-linespeople.jpg",
-    "alt": "Linesperson working on a utility pole"
-  },
-  {
-    "sector": "utilities",
-    "role": "Water Treatment Operators",
-    "photo": 35290675,
-    "file": "role-utilities-water-treatment-operators.jpg",
-    "alt": "Technician adjusting water pump equipment"
-  },
-  {
-    "sector": "utilities",
-    "role": "Wastewater Technicians",
-    "photo": 35425762,
-    "file": "role-utilities-wastewater-technicians.jpg",
-    "alt": "Wastewater treatment plant and filtration tanks"
-  },
-  {
-    "sector": "utilities",
-    "role": "Gas Engineers",
-    "photo": 7859953,
-    "file": "role-utilities-gas-engineers.jpg",
-    "alt": "Technician adjusting heating system equipment"
-  },
-  {
-    "sector": "utilities",
-    "role": "Metering Technicians",
-    "photo": 35138694,
-    "file": "role-utilities-metering-technicians.jpg",
-    "alt": "Technician measuring voltage with a multimeter at an electrical panel"
-  },
-  {
-    "sector": "utilities",
-    "role": "Network Planners",
-    "photo": 6615281,
-    "file": "role-utilities-network-planners.jpg",
-    "alt": "Planner reviewing technical drawings at a desk"
-  },
-  {
-    "sector": "utilities",
-    "role": "Maintenance Engineers",
-    "photo": 35290678,
-    "file": "role-utilities-maintenance-engineers.jpg",
-    "alt": "Technician repairing industrial equipment"
-  },
-  {
-    "sector": "utilities",
-    "role": "Site Supervisors",
-    "photo": 8961133,
-    "file": "role-utilities-site-supervisors.jpg",
-    "alt": "Site professionals reviewing drawings outdoors"
-  },
-  {
-    "sector": "utilities",
-    "role": "Project Managers",
-    "photo": 7651734,
-    "file": "role-utilities-project-managers.jpg",
-    "alt": "Project team reviewing charts and documents"
-  },
-  {
-    "sector": "utilities",
-    "role": "Health & Safety Advisors",
-    "photo": 38763816,
-    "file": "role-utilities-health-safety-advisors.jpg",
-    "alt": "Engineers inspecting a construction site"
-  },
-  {
-    "sector": "utilities",
-    "role": "Asset Managers",
-    "photo": 5833304,
-    "file": "role-utilities-asset-managers.jpg",
-    "alt": "Professionals reviewing information on a tablet"
-  },
-  {
-    "sector": "infrastructure",
-    "role": "Civil Engineers",
-    "photo": 6285154,
-    "file": "role-infrastructure-civil-engineers.jpg",
-    "alt": "Civil engineering team reviewing construction plans"
-  },
-  {
-    "sector": "infrastructure",
-    "role": "Structural Engineers",
-    "photo": 9618451,
-    "file": "role-infrastructure-structural-engineers.jpg",
-    "alt": "Architect working on a structural scale model"
+    "file": "role-site-planning-gloves.jpg",
+    "alt": "Site professionals wearing protective gloves, hard hats and safety glasses while reviewing plans",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
   },
   {
     "sector": "infrastructure",
     "role": "Site Engineers",
-    "photo": 5802822,
-    "file": "role-infrastructure-site-engineers.jpg",
-    "alt": "Engineer surveying a construction site"
-  },
-  {
-    "sector": "infrastructure",
-    "role": "Setting Out Engineers",
-    "photo": 5802827,
-    "file": "role-infrastructure-setting-out-engineers.jpg",
-    "alt": "Surveyor using a total station on site"
+    "file": "role-site-planning-gloves.jpg",
+    "alt": "Site professionals wearing protective gloves, hard hats and safety glasses while reviewing plans",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
   },
   {
     "sector": "infrastructure",
     "role": "Project Managers",
-    "photo": 31120849,
-    "file": "role-infrastructure-project-managers.jpg",
-    "alt": "Project team collaborating around a building model"
+    "file": "role-site-planning-gloves.jpg",
+    "alt": "Site professionals wearing protective gloves, hard hats and safety glasses while reviewing plans",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
   },
   {
     "sector": "infrastructure",
     "role": "Construction Managers",
-    "photo": 6285159,
-    "file": "role-infrastructure-construction-managers.jpg",
-    "alt": "Construction plans spread across a working desk"
+    "file": "role-site-planning-gloves.jpg",
+    "alt": "Site professionals wearing protective gloves, hard hats and safety glasses while reviewing plans",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
   },
   {
     "sector": "infrastructure",
     "role": "Site Managers",
-    "photo": 36352252,
-    "file": "role-infrastructure-site-managers.jpg",
-    "alt": "Construction professional at a work site"
+    "file": "role-site-planning-gloves.jpg",
+    "alt": "Site professionals wearing protective gloves, hard hats and safety glasses while reviewing plans",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
   },
   {
     "sector": "infrastructure",
     "role": "Quantity Surveyors",
-    "photo": 6615103,
-    "file": "role-infrastructure-quantity-surveyors.jpg",
-    "alt": "Professional reviewing a detailed building model"
-  },
-  {
-    "sector": "infrastructure",
-    "role": "Estimators",
-    "photo": 8145328,
-    "file": "role-infrastructure-estimators.jpg",
-    "alt": "Team reviewing figures and planning documents"
-  },
-  {
-    "sector": "infrastructure",
-    "role": "Planning Engineers",
-    "photo": 9618131,
-    "file": "role-infrastructure-planning-engineers.jpg",
-    "alt": "Planner developing an architectural model"
-  },
-  {
-    "sector": "infrastructure",
-    "role": "BIM Technicians",
-    "photo": 15764116,
-    "file": "role-infrastructure-bim-technicians.jpg",
-    "alt": "Designer working with digital building models"
-  },
-  {
-    "sector": "infrastructure",
-    "role": "Design Managers",
-    "photo": 15764110,
-    "file": "role-infrastructure-design-managers.jpg",
-    "alt": "Architect reviewing a computer model"
+    "file": "role-site-planning-gloves.jpg",
+    "alt": "Site professionals wearing protective gloves, hard hats and safety glasses while reviewing plans",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
   },
   {
     "sector": "infrastructure",
     "role": "Health & Safety Advisors",
-    "photo": 8486975,
     "file": "role-infrastructure-health-safety-advisors.jpg",
-    "alt": "Tradesperson wearing protective equipment"
-  },
-  {
-    "sector": "infrastructure",
-    "role": "Plant Operators",
-    "photo": 28385046,
-    "file": "role-infrastructure-plant-operators.jpg",
-    "alt": "Construction worker operating an excavator"
+    "alt": "Construction professional wearing protective gloves and high visibility workwear",
+    "photo": 8486975,
+    "gloveReview": "All visible hands gloved"
   },
   {
     "sector": "infrastructure",
     "role": "Maintenance Engineers",
-    "photo": 6471914,
-    "file": "role-infrastructure-maintenance-engineers.jpg",
-    "alt": "Technician servicing outdoor mechanical equipment"
+    "file": "role-maintenance-gloves.jpg",
+    "alt": "Maintenance engineer wearing protective gloves and safety glasses while inspecting a pump",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
+  },
+  {
+    "sector": "utilities",
+    "role": "Utilities Engineers",
+    "file": "role-utilities-utilities-engineers.jpg",
+    "alt": "Worker maintaining industrial pipework",
+    "photo": 4440143,
+    "gloveReview": "All visible hands gloved"
+  },
+  {
+    "sector": "utilities",
+    "role": "Electricians",
+    "file": "role-electrical-gloves.jpg",
+    "alt": "Electrician wearing protective gloves while inspecting an electrical installation",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
+  },
+  {
+    "sector": "utilities",
+    "role": "Network Engineers",
+    "file": "role-utilities-network-engineers.jpg",
+    "alt": "Electrical distribution lines and transformers",
+    "photo": 28900569,
+    "gloveReview": "Equipment photograph; no people"
+  },
+  {
+    "sector": "utilities",
+    "role": "Cable Joiners",
+    "file": "role-electrical-gloves.jpg",
+    "alt": "Electrical technician wearing protective gloves at a distribution cabinet",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
+  },
+  {
+    "sector": "utilities",
+    "role": "Overhead Lines People",
+    "file": "role-utilities-overhead-linespeople.jpg",
+    "alt": "Overhead utility lines and a distribution pole",
+    "photo": 20458134,
+    "gloveReview": "Equipment photograph; no people"
+  },
+  {
+    "sector": "utilities",
+    "role": "Gas Engineers",
+    "file": "role-utilities-gas-engineers.jpg",
+    "alt": "Technician adjusting heating system equipment",
+    "photo": 7859953,
+    "gloveReview": "All visible hands gloved"
+  },
+  {
+    "sector": "utilities",
+    "role": "Dual Fuel Metering Engineers",
+    "file": "role-utilities-metering-technicians.jpg",
+    "alt": "Protective gloved hand using a clamp meter at an electrical panel",
+    "photo": 35138694,
+    "gloveReview": "All visible hands gloved"
+  },
+  {
+    "sector": "utilities",
+    "role": "Maintenance Engineers",
+    "file": "role-maintenance-gloves.jpg",
+    "alt": "Maintenance engineer wearing protective gloves and safety glasses while inspecting a pump",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
+  },
+  {
+    "sector": "utilities",
+    "role": "Site Supervisors",
+    "file": "role-site-planning-gloves.jpg",
+    "alt": "Site professionals wearing protective gloves, hard hats and safety glasses while reviewing plans",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
+  },
+  {
+    "sector": "utilities",
+    "role": "Project Managers",
+    "file": "role-site-planning-gloves.jpg",
+    "alt": "Site professionals wearing protective gloves, hard hats and safety glasses while reviewing plans",
+    "source": "Built-in imagegen",
+    "promptSet": "role-image-prompts.json",
+    "gloveReview": "All visible hands gloved"
+  },
+  {
+    "sector": "utilities",
+    "role": "Health & Safety Advisors",
+    "file": "role-infrastructure-health-safety-advisors.jpg",
+    "alt": "Construction professional wearing protective gloves and high visibility workwear",
+    "photo": 8486975,
+    "gloveReview": "All visible hands gloved"
   }
 ]
