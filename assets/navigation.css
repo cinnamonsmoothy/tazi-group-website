@@ -24,3 +24,13 @@ header nav[aria-label="Main navigation"]>a,
 header nav[aria-label="Main navigation"]>.sectors-dropdown>summary{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 0;font:500 14px/24px 'Space Grotesk','Trebuchet MS',sans-serif;letter-spacing:-.025em}
 
 header nav[aria-label="Main navigation"] .nav-label{display:block;margin:0;padding:0;line-height:24px;transform:none}
+
+/* Direct mobile links use the same type as the Sectors label. */
+.mobile-menu nav>a{font-size:clamp(38px,10vw,68px);font-weight:500;letter-spacing:-.06em;line-height:1.2}
+.mobile-menu nav>a .nav-label{font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit}
+@media(max-width:700px){
+  .site-footer .footer-main strong{color:#86c52a}
+  .site-footer .footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;padding-right:0;font-size:clamp(10px,2.8vw,12px);line-height:1.4}
+  .site-footer .footer-bottom>span,.site-footer .footer-bottom>a{white-space:nowrap}
+  .site-footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+}

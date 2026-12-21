@@ -36,7 +36,7 @@ header:not(.scrolled){background:transparent;box-shadow:none}
   .sector-hero h1{font-size:clamp(38px,10.5vw,60px);line-height:.93;margin:12px 0 28px}
   .sector-hero h1 .hero-line{margin-inline:auto;line-height:1}
   .sector-hero h1 .hero-line:nth-child(2){margin-top:5px}
-  .sector-hero h1 .hero-line:last-child{margin-top:-.18em}
+  .sector-hero h1 .hero-line:last-child{margin-top:-.10em}
   .sector-hero-copy>p{max-width:100%;font-size:14px;line-height:1.45;margin:0 auto 16px}
   .sector-hero .actions{display:flex;width:auto;justify-content:center;gap:12px}
   .sector-hero .cta{padding:14px 20px;min-height:48px;font-size:14px}
@@ -108,3 +108,7 @@ header:not(.scrolled){background:transparent;box-shadow:none}
 .recruitment-buttons .cta{gap:18px;padding:14px 20px}
 @media(max-width:700px){.recruitment-card{grid-template-columns:1fr;gap:24px;padding:32px 26px}.recruitment-card-heading h2{font-size:38px}.recruitment-card-actions{scroll-margin-top:88px}.recruitment-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.recruitment-buttons .cta{width:auto;min-height:50px;padding:12px 10px;font-size:13px;gap:10px}}
 @media(max-width:360px){.recruitment-card{padding:28px 20px}.recruitment-card-heading h2{font-size:34px}.recruitment-buttons{grid-template-columns:1fr}}
+
+@media(max-width:700px){
+  .sector-energy .sector-hero h1 .hero-line:last-child{margin-top:-.04em}
+}

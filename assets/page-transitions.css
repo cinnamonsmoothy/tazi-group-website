@@ -1,11 +1,40 @@
-/* Full-screen green wipe, timed by animation completion in the shared script. */
-html.page-arriving::after,html.page-leaving::after{content:'';position:fixed;inset:0;z-index:100000;pointer-events:all}
-html.page-arriving::after,html.page-leaving::after{background:#86c52a;transform-origin:left;will-change:transform}
-html.page-leaving::after{transform:scaleX(0)}
-html.page-leaving.page-covered::after{animation:page-wipe-cover .55s cubic-bezier(.65,0,.35,1) both}
-html.page-arriving::after{transform:translateX(0)}
-html.page-arriving.page-revealing::after{animation:page-wipe-reveal .7s cubic-bezier(.65,0,.35,1) both}
-html.page-arriving #charge-screen{display:none}
-@keyframes page-wipe-cover{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes page-wipe-reveal{from{transform:translateX(0)}to{transform:translateX(100%)}}
-@media(prefers-reduced-motion:reduce){html.page-arriving::before,html.page-arriving::after,html.page-leaving::before,html.page-leaving::after{display:none}}
+/* Retained, independent documents: exact Sphere clipping and timing. */
+html.custom-page-shell{overflow:hidden}
+html.custom-page-shell>body{margin:0;height:0;overflow:hidden}
+.custom-page-layer{position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent;display:block}
+.custom-page-active{z-index:0}
+.custom-page-incoming{z-index:1;visibility:hidden;pointer-events:none;clip-path:polygon(80% 0,100% 0,100% 100%,80% 100%);transform:translateX(20%)}
+html.custom-page-initial body{position:relative;z-index:0;pointer-events:none}
+html.custom-page-animating.custom-page-initial body,
+html.custom-page-animating .custom-page-outgoing{animation:page-out cubic-bezier(0.72, 0.01, 0, 1) .8s both}
+html.custom-page-animating .custom-page-incoming{visibility:visible;animation:page-in cubic-bezier(0.72, 0.01, 0, 1) .8s both;z-index:1}
+html.custom-page-frozen *,html.custom-page-animating.custom-page-initial body *{animation-play-state:paused!important;transition:none!important}
+html[data-page-navigation] #charge-screen{display:none}
+@media(prefers-reduced-motion:reduce){.custom-page-incoming{visibility:visible;clip-path:none;transform:none}}
+
+@keyframes page-out {
+    from {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        transform: translateX(0);
+    }
+    to {
+        clip-path: polygon(0 0, 50% 0, 50% 100%, 0% 100%);
+        transform: translateX(-20%);
+    }
+}
+
+@keyframes page-in {
+    from {
+        clip-path: polygon(80% 0, 100% 0, 100% 100%, 80% 100%);
+        transform: translateX(20%);
+    }
+    to {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        transform: translateX(0);
+    }
+}
+
+.navigation-menu-snapshot{animation:none!important;transition:none!important;z-index:1000!important}
+
+/* Restoring a file route on refresh is not a page-to-page transition. */
+html.custom-page-boot>body{visibility:hidden}
