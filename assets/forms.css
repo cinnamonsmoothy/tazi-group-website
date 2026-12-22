@@ -5,7 +5,7 @@
 .form-hero .eyebrow{color:#a9d86c;margin-bottom:20px;display:block}
 .form-hero h1{font-size:clamp(52px,7.3vw,104px);line-height:.98;letter-spacing:-.065em;margin:0 0 26px;max-width:900px}
 .form-hero p{max-width:640px;color:#c1c7bd;font-size:clamp(17px,1.4vw,20px);margin:0}
-.form-layout{padding-top:160px;padding-bottom:80px}
+.form-layout{padding-block:80px}
 .form-card{max-width:760px;margin-inline:auto;background:#fff;border:1px solid #dce2d8;border-top:3px solid #86c52a;padding:clamp(24px,3.5vw,48px);min-width:0}
 .form-card h2{font-size:clamp(27px,2.7vw,36px);margin-bottom:10px}
 .form-card .form-required{font-size:13px;margin-bottom:30px}
@@ -33,4 +33,4 @@
 .confirmation-content h2{font-size:clamp(32px,3.6vw,50px);margin-bottom:24px}
 .confirmation-content .actions{margin-top:28px}
 .confirmation-content .cta{background:#86c52a;color:#101210;border-color:#86c52a}
-@media(max-width:550px){.form-hero{padding-top:128px;padding-bottom:44px}.form-hero h1{font-size:clamp(44px,12vw,64px)}.form-layout{padding-block:116px 48px}.form-grid{grid-template-columns:1fr;gap:22px}.form-field.full{grid-column:auto}.form-card{padding:24px 20px}.form-submit{width:100%}}
+@media(max-width:550px){.form-hero{padding-top:128px;padding-bottom:44px}.form-hero h1{font-size:clamp(44px,12vw,64px)}.form-layout{padding-block:48px}.form-grid{grid-template-columns:1fr;gap:22px}.form-field.full{grid-column:auto}.form-card{padding:24px 20px}.form-submit{width:100%}}
